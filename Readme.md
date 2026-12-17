@@ -1,74 +1,34 @@
 # Equator Reels API
 
-Node.js API for short videos, feeds, comments and rewards.
+An Express and MongoDB backend for a short-video feed. It handles sign-in, media uploads, reels, threaded conversations and rewards for the [React Native client](https://github.com/samsaturn007-git/equator-reels-mobile).
 
-<a href="https://youtube.com/@user-vv5kf1nw9j?si=4YfAph-MODENMMcg">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./rp_banner.jpeg" />
-    <source media="(prefers-color-scheme: light)" srcset="./rp_banner.jpeg" />
-    <img alt="VisionCamera" src="./rp_banner.jpeg" />
-  </picture>
-</a>
+## Follow a reel through the API
 
+| Stage | Route group | Implementation |
+| --- | --- | --- |
+| Establish identity | `/oauth` and `/user` | [Authentication controllers](controllers/auth/) |
+| Upload the media | `POST /file/upload` | [Multipart route](routes/file.js) expects a field named `image` |
+| Publish and browse | `/reel` and `/feed` | [Feed controllers](controllers/feed/) and [Mongoose models](models/) |
+| Respond and react | `/comment`, `/reply` and `/like` | [Comments](controllers/feed/comment.js) and [replies](controllers/feed/reply.js) |
+| Review rewards | `/reward` | [Reward controller](controllers/reward/reward.js) |
 
+## Local setup
 
-<div align="center">
-  <h3 align="center">Packed with Brain JS, Lang Chain, Node JS, Express and Mongo DB</h3>
-   <img src="https://skillicons.dev/icons?i=nodejs,express,mongo"/>
-  <div />
- 
-</div>
+Install Node.js and npm, then provide a development MongoDB database and provider accounts. Create an untracked `.env` in the project root.
 
-
-Original project reference [Reelzzz Server](https://github.com/Ritik5Prasad/Reelzzz_server).
-
-
-## Installation
-
-Before you begin, make sure you have Node.js and npm installed on your system. You can download and install them from [Node.js official website](https://nodejs.org/).
-
-1. Clone this repository to your local machine:
+- Set `MONGO_URI` and optionally `PORT`. The default port is `3000`.
+- Configure separate `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` values and their `ACCESS_TOKEN_EXPIRY` and `REFRESH_TOKEN_EXPIRY` settings.
+- Set `GOOGLE_CLIENT_ID` for Google sign-in. Uploads use `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`.
 
 ```sh
-   git clone https://github.com/samsaturn007-git/equator-reels-api.git
+npm ci
+node app.js
 ```
 
-2. Navigate to the project directory:
+[app.js](app.js) mounts authentication on individual route groups. The upload route is registered separately from the protected feed routes. Keep the development server isolated and review authorization, upload limits and media validation before exposing it publicly.
 
-```sh
-   cd equator-reels-api
- ```
+## Credits
 
-3. Rename the `env_template` according to your need local or prod file to `.env`:
+Based on [Reelzzz Server by Ritik5Prasad](https://github.com/Ritik5Prasad/Reelzzz_server) · [Original tutorial channel](https://youtube.com/@user-vv5kf1nw9j)
 
-```sh
-   mv env_template .env
-  ```
-
-## Configuration
-
-Open the `.env` file in your favorite text editor and fill in the required details. If you're unsure about what to fill, you can refer to the following YouTube playlist for guidance: [Reelzz  YouTube Playlist](https://www.youtube.com/channel/UChQgXWG96_uPHj40gNh4MNg).
-
-
-## Running the Server
-
-Once you have configured the `.env` file, you can start the server by running:
-
-```sh
-npm install
-npm start
-```
-
-This will install the necessary dependencies and start the server on the specified port.
-
-## Contributing
-
-If you'd like to contribute to this project, please fork the repository and create a pull request with your changes. We welcome any contributions, whether it's fixing bugs, adding features, or improving documentation.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE), which means you are free to use, modify, and distribute the code as long as you include the original license in your distribution.
-
----
-
-Happy coding! If you have any questions or need further assistance, feel free to reach out to us.
+The original documentation references MIT terms while the package manifest lists ISC. Confirm the applicable terms with the upstream project before redistribution.
