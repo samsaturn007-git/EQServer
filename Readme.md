@@ -1,3 +1,7 @@
+# Equator Reels API
+
+Node.js API for short videos, feeds, comments and rewards.
+
 <a href="https://youtube.com/@user-vv5kf1nw9j?si=4YfAph-MODENMMcg">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./rp_banner.jpeg" />
@@ -16,7 +20,7 @@
 </div>
 
 
-Welcome to the Reelzzz Server repository! This Node.js application serves as the backend for the Reelzzz project. Below, you'll find instructions on how to set up the development environment and configure necessary variables using the `.env` file.
+Original project reference [Reelzzz Server](https://github.com/Ritik5Prasad/Reelzzz_server).
 
 
 ## Installation
@@ -26,13 +30,13 @@ Before you begin, make sure you have Node.js and npm installed on your system. Y
 1. Clone this repository to your local machine:
 
 ```sh
-   git clone https://github.com/Ritik5Prasad/Reelzzz_server.git
+   git clone https://github.com/samsaturn007-git/equator-reels-api.git
 ```
 
 2. Navigate to the project directory:
 
 ```sh
-   cd Reelzzz_server
+   cd equator-reels-api
  ```
 
 3. Rename the `env_template` according to your need local or prod file to `.env`:
